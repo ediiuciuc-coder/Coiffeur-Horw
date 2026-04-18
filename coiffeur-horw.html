@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coiffeur Horw – Ihr Barbier in Horw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0e0d0c;
+  --cream:#f5f0e8;
+  --gold:#b8966a;
+  --gold-light:#d4b48a;
+  --text:#2a2825;
+  --muted:#7a7570;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+.serif{font-family:'Playfair Display',serif;}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;border-bottom:0.5px solid rgba(184,150,106,0.3);background:var(--cream);position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;letter-spacing:0.15em;color:var(--black);text-transform:uppercase;text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.6rem 1.4rem;background:var(--black);color:var(--cream);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.3s;}
+.nav-cta:hover{background:var(--gold);}
+
+/* HERO */
+.hero{min-height:88vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-left{padding:6rem 3rem 4rem;display:flex;flex-direction:column;justify-content:center;background:var(--cream);position:relative;z-index:2;}
+.hero-eyebrow{font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;}
+.hero-eyebrow::before{content:'';display:inline-block;width:2rem;height:0.5px;background:var(--gold);}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,5vw,5rem);line-height:1.1;font-weight:400;color:var(--black);margin-bottom:1.5rem;}
+.hero-h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:380px;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:1rem;align-items:center;}
+.btn-primary{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.9rem 2rem;background:var(--black);color:var(--cream);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{background:var(--gold);}
+.btn-ghost{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.9rem 2rem;background:transparent;color:var(--black);border:1px solid rgba(0,0,0,0.2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.3s;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.hero-rating{margin-top:3rem;display:flex;align-items:center;gap:0.75rem;}
+.stars{color:var(--gold);font-size:0.9rem;letter-spacing:2px;}
+.rating-text{font-size:0.8rem;color:var(--muted);}
+.rating-text strong{color:var(--text);font-weight:500;}
+.hero-right{background:var(--black);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-right-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2rem;padding:3rem;}
+.scissors-art{opacity:0.07;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.scissors-art svg{width:80%;height:80%;}
+.hero-cards{position:relative;z-index:2;display:flex;flex-direction:column;gap:1.25rem;width:100%;}
+.hero-card{background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);padding:1.25rem 1.5rem;border-radius:2px;}
+.hero-card-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.4rem;}
+.hero-card-val{font-family:'Playfair Display',serif;font-size:1.8rem;color:#fff;font-weight:400;}
+.hero-card-sub{font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;}
+
+/* SERVICES */
+.services{padding:6rem 3rem;background:var(--black);color:var(--cream);}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;}
+.section-eyebrow{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:400;line-height:1.2;}
+.section-title em{font-style:italic;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);}
+.service-item{background:var(--black);padding:2.5rem 2rem;transition:background 0.3s;}
+.service-item:hover{background:#1a1916;}
+.service-num{font-size:0.7rem;letter-spacing:0.15em;color:var(--gold);margin-bottom:1.25rem;}
+.service-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--cream);margin-bottom:0.75rem;font-weight:400;}
+.service-desc{font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.7;}
+.service-price{font-size:0.9rem;color:var(--gold);margin-top:1.5rem;font-weight:500;}
+
+/* REVIEWS */
+.reviews{padding:6rem 3rem;background:var(--cream);}
+.reviews-header{text-align:center;margin-bottom:4rem;}
+.reviews-track{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.review-card{background:#fff;border:0.5px solid rgba(184,150,106,0.2);padding:2rem;position:relative;}
+.review-quote{font-family:'Playfair Display',serif;font-size:3rem;color:var(--gold);line-height:0.5;margin-bottom:1rem;opacity:0.4;}
+.review-text{font-size:0.88rem;color:var(--text);line-height:1.8;margin-bottom:1.5rem;}
+.review-author{font-size:0.78rem;font-weight:500;color:var(--black);letter-spacing:0.05em;}
+.review-stars{color:var(--gold);font-size:0.7rem;margin-bottom:0.75rem;letter-spacing:2px;}
+
+/* ABOUT */
+.about{padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;background:#1a1916;}
+.about-text{color:var(--cream);}
+.about-text .section-eyebrow{color:var(--gold);}
+.about-text .section-title{color:var(--cream);}
+.about-body{font-size:0.92rem;color:rgba(255,255,255,0.6);line-height:1.9;margin-top:1.5rem;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;}
+.stat-box{border-top:1px solid rgba(184,150,106,0.3);padding-top:1rem;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);font-weight:400;}
+.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.25rem;letter-spacing:0.1em;text-transform:uppercase;}
+.about-visual{display:flex;align-items:center;justify-content:center;}
+.about-panel{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);padding:2.5rem;text-align:center;}
+.about-panel-name{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--cream);margin-bottom:0.5rem;}
+.about-panel-title{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;}
+.about-panel-info{display:flex;flex-direction:column;gap:1rem;text-align:left;}
+.info-row{display:flex;gap:0.75rem;align-items:flex-start;font-size:0.83rem;color:rgba(255,255,255,0.6);}
+.info-icon{width:1.25rem;color:var(--gold);flex-shrink:0;font-size:0.7rem;text-align:center;margin-top:0.1rem;}
+
+/* CTA */
+.cta{padding:7rem 3rem;background:var(--cream);text-align:center;}
+.cta .section-title{font-size:clamp(2.2rem,4vw,3.5rem);margin:0.75rem 0 1.5rem;}
+.cta-sub{font-size:0.95rem;color:var(--muted);max-width:480px;margin:0 auto 3rem;line-height:1.8;}
+.cta-contact{display:inline-flex;align-items:center;gap:0.5rem;font-size:1.5rem;font-family:'Playfair Display',serif;color:var(--black);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:0.2rem;margin-bottom:2.5rem;}
+.cta-contact:hover{color:var(--gold);}
+.cta-address{font-size:0.82rem;color:var(--muted);margin-top:0.5rem;}
+
+/* FOOTER */
+footer{padding:2rem 3rem;background:var(--black);display:flex;justify-content:space-between;align-items:center;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:0.9rem;letter-spacing:0.15em;color:rgba(255,255,255,0.5);text-transform:uppercase;}
+.footer-note{font-size:0.72rem;color:rgba(255,255,255,0.25);letter-spacing:0.05em;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-left > *{animation:fadeUp 0.7s ease both;}
+.hero-left > *:nth-child(1){animation-delay:0s;}
+.hero-left > *:nth-child(2){animation-delay:0.1s;}
+.hero-left > *:nth-child(3){animation-delay:0.2s;}
+.hero-left > *:nth-child(4){animation-delay:0.3s;}
+.hero-left > *:nth-child(5){animation-delay:0.4s;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1.25rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-left{padding:4rem 1.5rem 3rem;}
+  .hero-right{min-height:400px;padding:2rem 1.5rem;}
+  .services{padding:4rem 1.5rem;}
+  .services-grid{grid-template-columns:1fr;}
+  .reviews{padding:4rem 1.5rem;}
+  .reviews-track{grid-template-columns:1fr;}
+  .about{padding:4rem 1.5rem;grid-template-columns:1fr;gap:3rem;}
+  .cta{padding:5rem 1.5rem;}
+  footer{padding:1.5rem;flex-direction:column;gap:0.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Coiffeur <span>Horw</span></a>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#about">Über uns</a></li>
+    <li><a href="#bewertungen">Bewertungen</a></li>
+  </ul>
+  <a href="tel:0774638753" class="nav-cta">Termin buchen</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Ihr Vertrauens-Barbier in Horw</div>
+    <h1 class="hero-h1 serif">Der perfekte<br>Schnitt — <em>jedes<br>Mal.</em></h1>
+    <p class="hero-sub">Professionell. Persönlich. Präzise. Seit Jahren der erste Anlaufpunkt für Männer in Horw und der Region Luzern.</p>
+    <div class="hero-actions">
+      <a href="tel:0774638753" class="btn-primary">Jetzt anrufen</a>
+      <button class="btn-ghost" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Öffnungszeiten</button>
+    </div>
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-text"><strong>5.0</strong> · 20 Bewertungen auf Google</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="scissors-art">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="95" stroke="white" stroke-width="0.5"/>
+        <circle cx="100" cy="100" r="60" stroke="white" stroke-width="0.5"/>
+        <line x1="20" y1="100" x2="180" y2="100" stroke="white" stroke-width="0.5"/>
+        <line x1="100" y1="20" x2="100" y2="180" stroke="white" stroke-width="0.5"/>
+        <line x1="35" y1="35" x2="165" y2="165" stroke="white" stroke-width="0.5"/>
+        <line x1="165" y1="35" x2="35" y2="165" stroke="white" stroke-width="0.5"/>
+      </svg>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-label">Bewertung</div>
+        <div class="hero-card-val">5.0 ★</div>
+        <div class="hero-card-sub">20 verifizierte Google-Rezensionen</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Adresse</div>
+        <div class="hero-card-val" style="font-size:1.1rem;line-height:1.6">Kantonsstrasse 67<br>6048 Horw</div>
+        <div class="hero-card-sub">Zentral, mit Parkplätzen</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Öffnungszeiten</div>
+        <div class="hero-card-val" style="font-size:1rem;line-height:1.6">Mo–Fr ab 08:30<br>Sa auf Anfrage</div>
+        <div class="hero-card-sub">Terminvereinbarung empfohlen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="leistungen">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Was wir bieten</div>
+      <h2 class="section-title serif">Unsere <em>Leistungen</em></h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-name serif">Herrenhaarschnitt</div>
+      <div class="service-desc">Klassisch oder modern — ganz nach Ihren Wünschen. Wir nehmen uns Zeit für das perfekte Ergebnis.</div>
+      <div class="service-price">Ab CHF 25</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-name serif">Bartpflege</div>
+      <div class="service-desc">Konturierung, Rasur und Pflege für einen makellosen Bart. Präzision bis ins letzte Detail.</div>
+      <div class="service-price">Ab CHF 15</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-name serif">Kombi-Paket</div>
+      <div class="service-desc">Haarschnitt und Bartpflege kombiniert — das Rundum-Erlebnis für den gepflegten Mann.</div>
+      <div class="service-price">Ab CHF 35</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="bewertungen">
+  <div class="reviews-header">
+    <div class="section-eyebrow">Was Kunden sagen</div>
+    <h2 class="section-title serif">5.0 Sterne — <em>ohne Ausnahme</em></h2>
+  </div>
+  <div class="reviews-track">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-quote serif">"</div>
+      <div class="review-text">Seit Jahren mein Barber des Vertrauens – und das aus gutem Grund! Jeder Besuch ist top: professionell, sauber, zuverlässig. Egal ob Haarschnitt oder Bart – er versteht genau, was ich will.</div>
+      <div class="review-author">Wilson Torres</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-quote serif">"</div>
+      <div class="review-text">Sehr zuverlässig und professionell – jedes Mal aufs Neue zufrieden. Mega freundlich, einfach zum Wohlfühlen. Jede Empfehlung wert.</div>
+      <div class="review-author">Sven Petrusic</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-quote serif">"</div>
+      <div class="review-text">Der Service war von Anfang bis Ende erstklassig – freundlich, professionell und aufmerksam. Absolute Weiterempfehlung.</div>
+      <div class="review-author">Andrea Tomic</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-quote serif">"</div>
+      <div class="review-text">Sehr freundlich und der Haarschnitt ist wie besprochen. Immer wieder gerne bei euch.</div>
+      <div class="review-author">Gjergjaj</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-quote serif">"</div>
+      <div class="review-text">Akif ist der beste Friseur der Schweiz. Empfehlenswert, sehr gute Arbeit, zentral gelegen mit Parkmöglichkeiten.</div>
+      <div class="review-author">Ahmed Ali · Daniel Boldt</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-quote serif">"</div>
+      <div class="review-text">Jedes Mal sehr freundlicher und professioneller Service! Super Leistung – ich bin jedes Mal sehr zufrieden mit der Arbeit.</div>
+      <div class="review-author">Borut Perko · P. Pinto</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-eyebrow">Über uns</div>
+    <h2 class="section-title serif">Ihr Coiffeur <em>in Horw</em></h2>
+    <p class="about-body">Wir stehen für Qualität, Freundlichkeit und Präzision. Bei uns wird jeder Wunsch gehört und umgesetzt – ob klassischer Herrenschnitt oder moderner Look. Unser Ziel ist, dass Sie sich rundum wohlfühlen.</p>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-num serif">5.0</div>
+        <div class="stat-label">Google-Bewertung</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num serif">20+</div>
+        <div class="stat-label">Zufriedene Kunden</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num serif">100%</div>
+        <div class="stat-label">Weiterempfehlungen</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num serif">&#8734;</div>
+        <div class="stat-label">Leidenschaft</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-panel">
+      <div class="about-panel-name serif">Coiffeur Horw</div>
+      <div class="about-panel-title">Akif — Inhaber &amp; Meisterfriseur</div>
+      <div class="about-panel-info">
+        <div class="info-row"><span class="info-icon">✦</span><span>Kantonsstrasse 67, 6048 Horw</span></div>
+        <div class="info-row"><span class="info-icon">✦</span><span>077 463 87 53</span></div>
+        <div class="info-row"><span class="info-icon">✦</span><span>Mo–Fr: 08:30 bis Abend</span></div>
+        <div class="info-row"><span class="info-icon">✦</span><span>Zentral gelegen, Parkplätze vorhanden</span></div>
+        <div class="info-row"><span class="info-icon">✦</span><span>Terminvereinbarung per Anruf</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="section-eyebrow">Termin vereinbaren</div>
+  <h2 class="section-title serif">Bereit für Ihren <em>neuen Look?</em></h2>
+  <p class="cta-sub">Rufen Sie uns an und vereinbaren Sie Ihren Termin. Wir freuen uns auf Sie.</p>
+  <div>
+    <a href="tel:0774638753" class="cta-contact serif">077 463 87 53</a>
+    <div class="cta-address">Kantonsstrasse 67 · 6048 Horw · Mo–Fr ab 08:30</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Coiffeur Horw</div>
+  <div class="footer-note">© 2026 · Kantonsstrasse 67, 6048 Horw</div>
+</footer>
+
+</body>
+</html>
